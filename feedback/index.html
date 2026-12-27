@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="TapRush · Tester feedback">TapRush · Comentarios de la prueba</title>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+<a class="brand" data-local href="../index.html"><img src="../mark.svg" width="40" height="40" alt="">TapRush</a>
+<nav aria-label="Idioma / Language"><a href="?lang=es" lang="es">ES</a><a href="?lang=en" lang="en">EN</a></nav>
+</header>
+<main class="survey">
+<a data-local href="../testers/index.html" data-en="← Back to the test">← Volver a la prueba</a>
+<h1 data-en="How was your last game?">¿Qué tal tu última partida?</h1>
+<p data-en="Tell us what worked and what got in the way. Only the first question is required.">Cuéntanos qué te gustó y qué te hizo perder el ritmo. Solo la primera pregunta es obligatoria.</p>
+<form>
+<fieldset>
+<legend data-en="How much fun did you have?">¿Cuánto te divertiste?</legend>
+<div class="rating">
+<label><input type="radio" name="rating" value="1" required><span>1</span></label>
+<label><input type="radio" name="rating" value="2" required><span>2</span></label>
+<label><input type="radio" name="rating" value="3" required><span>3</span></label>
+<label><input type="radio" name="rating" value="4" required><span>4</span></label>
+<label><input type="radio" name="rating" value="5" required><span>5</span></label>
+</div>
+<small data-en="1 = Not at all · 5 = A lot">1 = Nada · 5 = Mucho</small>
+</fieldset>
+<label><span data-en="Which level did you play?">¿En qué dificultad jugaste?</span><select name="level"><option value="" data-en="Skip">Sin responder</option><option data-en="Very easy">Muy fácil</option><option data-en="Easy">Fácil</option><option data-en="Medium">Medio</option><option data-en="Hard">Difícil</option><option data-en="Very hard">Muy difícil</option></select></label>
+<label><span data-en="How did the pace feel?">¿Qué tal el ritmo?</span><select name="pace"><option value="" data-en="Skip">Sin responder</option><option data-en="Too slow">Demasiado lento</option><option data-en="Just right">A mi ritmo</option><option data-en="Too fast">Demasiado rápido</option></select></label>
+<label><span data-en="Could you tell the tiles apart?">¿Distinguías bien las fichas?</span><select name="colors"><option value="" data-en="Skip">Sin responder</option><option data-en="Yes, by color">Sí, por los colores</option><option data-en="Yes, with symbols">Sí, con los símbolos</option><option data-en="I had trouble telling them apart">Me costó distinguirlas</option></select></label>
+<label><span data-en="What would you change? If something went wrong, what happened just before?">¿Qué cambiarías? Si algo falló, ¿qué hiciste justo antes?</span><textarea rows="4" name="comments" maxlength="400"></textarea></label>
+<label><span data-en="Phone model, Android and game version">Modelo de móvil, versión de Android y del juego</span><input name="device" maxlength="80"></label>
+<small data-en="Leave out personal details. Nothing is sent until you send the email. We will see your sender address.">Evita incluir datos personales. Solo recibiremos las respuestas y tu dirección de correo cuando envíes el mensaje desde tu aplicación de correo.</small>
+<button data-en="Review my answers →">Revisar mis respuestas →</button>
+</form>
+<section id="review" hidden>
+<h2 data-en="One last step">Un último paso</h2>
+<label><span data-en="Your answers">Tus respuestas</span><textarea id="summary" rows="8" readonly></textarea></label>
+<p data-en="Open your email app and press Send. If it does not open, copy your answers and email them to lpmbldvlpr@gmail.com.">Abre tu aplicación de correo y pulsa Enviar. Si no se abre, copia las respuestas y envíalas a lpmbldvlpr@gmail.com.</p>
+<div class="links"><a id="email" class="cta" data-en="Open email">Abrir correo</a><button type="button" id="copy" data-en="Copy answers">Copiar respuestas</button></div>
+<div id="copied" role="status"></div>
+</section>
+</main>
+<footer><a href="mailto:lpmbldvlpr@gmail.com">lpmbldvlpr@gmail.com</a><a href="https://lpmbl.github.io/taprush-privacy/" data-en="Privacy policy">Política de privacidad</a></footer>
+<script src="../language.js"></script>
+<script>
+const form=document.querySelector('form'),review=document.querySelector('#review'),summary=document.querySelector('#summary'),copied=document.querySelector('#copied');
+form.oninput=()=>{review.hidden=true;copied.textContent=''};
+form.onsubmit=event=>{
+  event.preventDefault();
+  const answers=new FormData(form);
+  const fields=en?['Fun','Level','Pace','Tiles','Comments','Device']:['Diversión','Dificultad','Ritmo','Fichas','Comentarios','Dispositivo'];
+  summary.value=Array.from(answers.entries()).map(([key,v],i)=>v.trim()?fields[i]+': '+v.trim()+(key==='rating'?'/5':''):'').filter(Boolean).join('\n');
+  document.querySelector('#email').href='mailto:lpmbldvlpr@gmail.com?subject=TapRush%20Alpha&body='+encodeURIComponent(summary.value);
+  review.hidden=false;
+  summary.focus();
+  review.scrollIntoView({block:'center'});
+};
+document.querySelector('#copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(summary.value);copied.textContent=en?'Copied':'Respuestas copiadas'}
+  catch{summary.focus();summary.select();copied.textContent=en?'Select Copy on your device.':'Elige Copiar en tu dispositivo.'}
+};
+</script>
+</body></html>

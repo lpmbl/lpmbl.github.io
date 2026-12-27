@@ -1,24 +1,73 @@
 <!doctype html>
 <html lang="es">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TapRush · Soporte</title>
-<style>
-body { background:#f6f7fc; color:#192344; font:1.15rem/1.6 system-ui,sans-serif; margin:0 }
-main { max-width:32rem; margin:12vh auto; padding:1.5rem }
-h1 { font-size:clamp(3rem,12vw,5rem); margin:0; letter-spacing:-.05em }
-a { color:#3545b8; display:block; padding:.5rem 0; overflow-wrap:anywhere }
-div { display:flex; gap:.45rem }
-i { width:2rem; height:2rem; border-radius:.5rem; background:#3263de }
-i:nth-child(2) { background:#f3a817 }
-i:nth-child(3) { background:#11866e }
-i:nth-child(4) { background:#d94269 }
-</style>
+<title data-en="TapRush · Color matching game for Android">TapRush · Juego de colores para Android</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<a class="brand" data-local href="index.html"><img src="mark.svg" width="40" height="40" alt="">TapRush</a>
+<nav aria-label="Idioma / Language"><a href="?lang=es" lang="es">ES</a><a href="?lang=en" lang="en">EN</a></nav>
+</header>
 <main>
-  <div aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <h1>TapRush</h1>
-  <p>Encuentra la ficha del color indicado antes de que se agote el tiempo. Encadena aciertos y supera tu récord.</p>
-  <a href="https://lpmbl.github.io/taprush-privacy/">Política de privacidad · Privacy policy</a>
-  <a href="mailto:lpmbldvlpr@gmail.com">Soporte · lpmbldvlpr@gmail.com</a>
+<section class="hero">
+<div>
+<div class="tag" data-en="Android · Closed test">Android · Prueba cerrada</div>
+<h1><b data-en="Match the color.">Busca el color.</b> <span data-en="Beat the clock.">Vence al reloj.</span></h1>
+<p data-en="Tap the tile that matches the target before time runs out. Keep a combo going, earn extra lives and challenge a friend on the same phone.">Toca la ficha del color indicado antes de que se agote el tiempo. Encadena aciertos, consigue vidas extra y reta a un amigo en el mismo móvil.</p>
+<div class="links"><a class="cta" data-local href="testers/index.html" data-en="Join the test →">Unirme a la prueba →</a><a data-local href="feedback/index.html" data-en="Send feedback">Dar mi opinión</a></div>
+</div>
+<div class="stage">
+<div class="board">
+<div class="target"><span data-en="Practice · Find">Práctica · Busca</span><span id="goal"></span><span id="score">0 / 5</span></div>
+<div class="tiles"></div>
+<div id="notice" role="status" data-en="Match five in a row">Acierta cinco seguidas</div>
+</div>
+</div>
+</section>
+<section class="gallery">
+<h2 data-en="Inside TapRush">Así se juega</h2>
+<div class="shots">
+<figure><figcaption data-en="Color and symbol cues">Colores y símbolos</figcaption><img src="testers/combo.png" alt="Partida de colores con un combo" data-alt="Color round with a combo"></figure>
+<figure><figcaption data-en="Five difficulty levels">Cinco dificultades</figcaption><img src="testers/levels.png" alt="Tiempo y vidas por dificultad" data-alt="Time and lives per difficulty"></figure>
+<figure><figcaption data-en="Your progress">Tu progreso</figcaption><img src="testers/stats.png" alt="Puntos y precisión por partida" data-alt="Scores and accuracy per game"></figure>
+</div>
+</section>
 </main>
-</html>
+<footer><a href="mailto:lpmbldvlpr@gmail.com">lpmbldvlpr@gmail.com</a><a href="https://lpmbl.github.io/taprush-privacy/" data-en="Privacy policy">Política de privacidad</a></footer>
+<script src="language.js"></script>
+<script>
+if(en) document.querySelectorAll('figure img').forEach(img=>img.src=img.src.replace('.png','-en.png'));
+const names = en ? ['Blue triangle','Green plus','Red square','Purple circle'] : ['Triángulo azul','Cruz verde','Cuadrado rojo','Círculo morado'];
+const colors=['#009fe3','#12bc62','#e93936','#981cc5'];
+const shapes=['M20 2L39 37H1Z','M14 1H26V14H39V26H26V39H14V26H1V14H14Z','M3 3H37V37H3Z','M20 1A19 19 0 1 1 19.99 1Z'];
+const goal=document.querySelector('#goal'),notice=document.querySelector('#notice');
+let target=3, hits=0;
+function draw(){
+  goal.textContent=['▲','✚','■','●'][target];
+  goal.style.color=['#006890','#00733d','#c22322','#981cc5'][target];
+  goal.setAttribute('aria-label',names[target]);
+  document.querySelector('#score').textContent=hits+' / 5';
+}
+names.forEach((name,i)=>{
+  const button=document.createElement('button');
+  button.setAttribute('aria-label',name);
+  button.style.background=colors[i];
+  button.innerHTML='<svg aria-hidden="true" viewBox="0 0 40 40"><path fill="'+(i===3?'white':'#16172f')+'" d="'+shapes[i]+'"/></svg>';
+  button.onclick=()=>{
+    if(hits===5) hits=0;
+    const ok=i===target;
+    hits=ok?hits+1:0;
+    if(ok) target=(target+1+Math.floor(Math.random()*3))%4;
+    draw();
+    notice.textContent=hits===5?(en?'Combo! Tap to play again':'¡Combo! Toca para repetir'):
+      ok?(en?'Keep going!':'¡Sigue así!'):(en?'Try again':'Inténtalo de nuevo');
+  };
+  document.querySelector('.tiles').append(button);
+});
+draw();
+</script>
+</body></html>
